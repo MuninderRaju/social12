@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Paper-2 Social Economics - Part 12</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fffde7; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #f9a825, #fbc02d); color: #333; padding: 25px; text-align: center; }
+        .timer-bar { background: #fff9c4; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fff176; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #f9a825; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fffde7; border-color: #f9a825; }
+        #submit-btn { width: 100%; padding: 15px; background: #f9a825; color: #333; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #f9a825; color: #333; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-2: Social Studies (Economics)</h1>
+        <p>Part 12: ఉత్పత్తి - వినియోగం - మార్కెట్లు - బ్యాంకింగ్</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #f57f17; font-size: 1.2rem;">Time: 30:00</div>
+        <div id="q-counter">ప్రశ్నలు: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #f9a825;">Economics Part 12 Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "అర్థశాస్త్ర పితామహుడు (Father of Economics) అని ఎవరిని అంటారు?", options: ["జె.ఎం. కీన్స్", "ఆడమ్ స్మిత్ | Adam Smith", "కార్ల్ మార్క్స్", "ఆల్‌ఫ్రెడ్ మార్షల్"], correct: 1 },
+        { q: "ఉత్పత్తి కారకాలు (Factors of Production) ఎన్ని?", options: ["2", "3", "4 | 4 (Land, Labour, Capital, Organization)", "5"], correct: 2 },
+        { q: "భారతీయ రిజర్వ్ బ్యాంక్ (RBI) ఏ సంవత్సరంలో స్థాపించబడింది?", options: ["1935 | 1935", "1947", "1950", "1969"], correct: 0 },
+        { q: "భారతదేశంలో 'హరిత విప్లవం' (Green Revolution) దేనికి సంబంధించింది?", options: ["పాల ఉత్పత్తి", "ముడి చమురు", "ఆహార ధాన్యాల ఉత్పత్తి | Food Grains", "చేపల పెంపకం"], correct: 2 },
+        { q: "వస్తువుల మార్పిడి పద్ధతిని ఏమంటారు? | Exchange of goods for goods is called?", options: ["ద్రవ్య పద్ధతి", "వస్తు మార్పిడి పద్ధతి (Barter System) | Barter System", "బ్యాంకింగ్", "వర్తకం"], correct: 1 },
+        { q: "భారతదేశంలో అత్యధికంగా ప్రజలు ఏ రంగంపై ఆధారపడి ఉన్నారు?", options: ["పారిశ్రామిక రంగం", "సేవా రంగం", "వ్యవసాయ రంగం | Agriculture", "ఐటీ రంగం"], correct: 2 },
+        { q: "ప్రస్తుతం భారతదేశం ఏ రకమైన ఆర్థిక వ్యవస్థను కలిగి ఉంది?", options: ["పెట్టుబడిదారీ", "సామ్యవాద", "మిశ్రమ ఆర్థిక వ్యవస్థ | Mixed Economy", "ఏదీ కాదు"], correct: 2 },
+        { q: "నీతి ఆయోగ్ (NITI Aayog) కు అధ్యక్షుడిగా ఎవరు ఉంటారు?", options: ["రాష్ట్రపతి", "ఆర్థిక మంత్రి", "ప్రధానమంత్రి | Prime Minister", "గవర్నర్"], correct: 2 },
+        { q: "ఒక దేశ సరిహద్దు లోపల ఉత్పత్తి అయ్యే వస్తు సేవల మొత్తం విలువను ఏమంటారు?", options: ["GNP", "GDP | Gross Domestic Product", "NDP", "తలసరి ఆదాయం"], correct: 1 },
+        { q: "భారతదేశంలో కరెన్సీ నోట్లను జారీ చేసే అధికారం ఎవరికి ఉంది?", options: ["స్టేట్ బ్యాంక్ ఆఫ్ ఇండియా", "కేంద్ర ఆర్థిక మంత్రిత్వ శాఖ", "రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా | RBI", "వరల్డ్ బ్యాంక్"], correct: 2 },
+        { q: "తక్కువ ధరలకే నిత్యావసర వస్తువులు అందించే పద్ధతిని ఏమంటారు?", options: ["ప్రజా పంపిణీ వ్యవస్థ (PDS) | PDS", "మార్కెట్ వ్యవస్థ", "వినియోగదారుల ఫోరమ్", "ఏదీ కాదు"], correct: 0 },
+        { q: "తలసరి ఆదాయం (Per Capita Income) ఎలా లభిస్తుంది?", options: ["జాతీయాదాయం + జనాభా", "జాతీయాదాయం / మొత్తం జనాభా | NI / Population", "మొత్తం ఖర్చు / జనాభా", "ఏదీ కాదు"], correct: 1 },
+        { q: "ఏ రంగాన్ని 'తృతీయ రంగం' (Tertiary Sector) అని కూడా అంటారు?", options: ["వ్యవసాయ రంగం", "పారిశ్రామిక రంగం", "సేవా రంగం | Service Sector", "గనుల రంగం"], correct: 2 },
+        { q: "భారతదేశంలో GST (Goods and Services Tax) ఏ సంవత్సరం నుండి అమలులోకి వచ్చింది?", options: ["2014", "2016", "2017 | 2017 (July 1)", "2019"], correct: 2 },
+        { q: "బ్యాంకుల బ్యాంక్ (Banker's Bank) అని దేనిని పిలుస్తారు?", options: ["SBI", "ICICI", "RBI | Reserve Bank of India", "HDFC"], correct: 2 },
+        { q: "ప్రపంచ వినియోగదారుల దినోత్సవం ఎప్పుడు జరుపుకుంటారు?", options: ["మార్చి 15 | March 15", "డిసెంబర్ 24", "జనవరి 1", "జూన్ 5"], correct: 0 },
+        { q: "ఉత్పత్తి ప్రక్రియలో పాల్గొనే వారికి లభించే ప్రతిఫలం ఏది?", options: ["భూమికి - బాటకం", "శ్రమకు - వేతనం", "పెట్టుబడికి - వడ్డీ", "పైవన్నీ | All the above"], correct: 3 },
+        { q: "ప్రచ్ఛన్న నిరుద్యోగం (Disguised Unemployment) సాధారణంగా ఏ రంగంలో కనిపిస్తుంది?", options: ["పరిశ్రమలు", "సేవలు", "వ్యవసాయం | Agriculture", "ఐటీ"], correct: 2 },
+        { q: "ప్రపంచ బ్యాంకు ప్రధాన కార్యాలయం ఎక్కడ ఉంది?", options: ["జెనీవా", "వాషింగ్టన్ డి.సి | Washington D.C", "న్యూయార్క్", "పారిస్"], correct: 1 },
+        { q: "నిర్ణీత కాలంలో ధరలు నిరంతరం పెరగడాన్ని ఏమంటారు?", options: ["ద్రవ్యోల్బణం | Inflation", "ప్రతి ద్రవ్యోల్బణం", "మాంద్యం", "అభివృద్ధి"], correct: 0 },
+        { q: "భారతదేశంలో మొదటి పంచవర్ష ప్రణాళిక ఎప్పుడు ప్రారంభమైంది?", options: ["1947", "1950", "1951 | 1951", "1956"], correct: 2 },
+        { q: "వస్తువుపై 'ISI' మార్కు దేనిని సూచిస్తుంది?", options: ["ధర", "నాణ్యత | Quality", "బరువు", "కంపెనీ పేరు"], correct: 1 },
+        { q: "బంగారు ఆభరణాలపై ఏ గుర్తును చూసి కొనుగోలు చేయాలి?", options: ["AGMARK", "ISI", "HALLMARK | Hallmark", "FPO"], correct: 2 },
+        { q: "ఆహార వస్తువుల నాణ్యతను ధృవీకరించే గుర్తు ఏది?", options: ["ISI", "AGMARK | Agmark", "Eco-mark", "Hallmark"], correct: 1 },
+        { q: "ATM యొక్క పూర్తి రూపం ఏమిటి?", options: ["Any Time Money", "Automated Teller Machine | Automated Teller Machine", "Auto Ticket Machine", "All Time Money"], correct: 1 },
+        { q: "భారతదేశంలో జాతీయ ఆదాయాన్ని మొట్టమొదట అంచనా వేసినది ఎవరు?", options: ["మహలనోబిస్", "దాదాభాయ్ నౌరోజీ | Dadabhai Naoroji", "వి.కె.ఆర్.వి రావు", "అమర్త్య సేన్"], correct: 1 },
+        { q: "డబ్బు (Money) ప్రధాన విధి ఏమిటి?", options: ["వినిమయ మాధ్యమం | Medium of Exchange", "విలువల కొలమానం", "విలువల నిధి", "పైవన్నీ | All the above"], correct: 3 },
+        { q: "తెలంగాణలో 'రైతు బంధు' పథకం ప్రధాన ఉద్దేశ్యం?", options: ["ఉచిత కరెంటు", "పెట్టుబడి సాయం | Investment Support", "రుణాల మాఫీ", "ట్రాక్టర్ల పంపిణీ"], correct: 1 },
+        { q: "ఆర్థికాభివృద్ధిని కొలిచే ఉత్తమ సూచిక ఏది?", options: ["తలసరి ఆదాయం | Per Capita Income", "మొత్తం జనాభా", "ఎగుమతులు", "బంగారు నిల్వలు"], correct: 0 },
+        { q: "సెబి (SEBI) దేనిని నియంత్రిస్తుంది?", options: ["బ్యాంకులు", "భీమా సంస్థలు", "స్టాక్ మార్కెట్ | Stock Market", "వ్యవసాయ మార్కెట్"], correct: 2 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q ${index + 1}:</strong> ${q.q}</p>
+                <p>మీ సమాధానం: ${userAns === -1 ? 'గుర్తించలేదు' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">సరైన సమాధానం: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
